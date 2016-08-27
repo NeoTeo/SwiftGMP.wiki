@@ -18,3 +18,20 @@ Free the space occupied by the initialized floating point reference.
 GNU MP functions called: `__gmpf_clear`
 
 Functions currently unwrapped: `mpf_set_default_prec`, `mpf_get_default_prec`, `mpf_init2`, `mpf_inits`, `mpf_clears`, `mpf_get_prec`, `mpf_set_prec`, `mpf_set_prec_raw`, `mpf_set`, `mpf_set_ui`, `mpf_set_si`, `mpf_set_z`, `mpf_set_q`, `mpf_swap`
+
+## Converting
+Function: `public static func `**`string`**`(_ number: GMPDouble) -> String`  
+Function: `public var `**`description`**` : String`  
+Converts GMPDouble to a string of digits in base 10. The most accurate maximum number of digits are generated. The helper function `inBase(...)` is called with a defined base of 10.  
+GNU MP functions called: `__gmpf_get_str`
+
+Functions currently unwrapped: `mpf_get_d`, `mpf_get_d_2exp`, `mpf_get_si`, `mpf_get_ui`
+## Arithmetic
+
+## Comparison
+
+## Input and Output Functions
+
+No plans to implement `mpf_out_str` or `mpf_inp_str`
+
+## Miscellaneous
