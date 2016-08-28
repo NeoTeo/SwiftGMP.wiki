@@ -56,18 +56,55 @@ Properties
 Functions currently unwrapped: `mpf_inits`, `mpf_clears`, `mpf_set_prec_raw`, `mpf_set`, `mpf_set_ui`, `mpf_set_si`, `mpf_set_z`, `mpf_set_q`, `mpf_swap`
 
 ## Converting
+`public static func `**`strBase`**`(_ number: GMPDouble, _ base: Int) -> (str : String, exp : Int)`  
+Generally used as a helper function, returns a raw string for a given base. The most accurate maximum number of digits are generated. If the generated string is a fraction, with an implicit radix (exp) point immediately to the left of the first digit.  
+GMP MP functions called: `__gmpf_get_str`  
+
 Function: `public static func `**`string`**`(_ number: GMPDouble) -> String`  
-Function: `public var `**`description`**` : String`  
-Converts GMPDouble to a string of digits in base 10. The most accurate maximum number of digits are generated. The helper function `inBase(...)` is called with a defined base of 10.  
+Property: `public var `**`description`**` : String`  
+Converts GMPDouble to a string of digits in base 10. The most accurate maximum number of digits are generated.  
 GNU MP functions called: `__gmpf_get_str`
 
 Functions currently unwrapped: `mpf_get_d`, `mpf_get_d_2exp`, `mpf_get_si`, `mpf_get_ui`
 ## Arithmetic
+The following arithmetic operators are supported for both `GMPDouble` in combination with `Double` as well:  
+`+`, `-`, `*`, `/`    
+These operators call static functions of `GMPDouble` and converts the `Double`s to `GMPDouble`s
+
+`public static func `**`add`**`(_ a : GMPDouble, _ b : GMPDouble) -> GMPDouble`  
+`public static func `**`sub`**`(_ a: GMPDouble, _ b: GMPDouble) -> GMPDouble`  
+`public static func `**`mul`**`(_ x: GMPDouble, _ y: GMPDouble) -> GMPDouble`  
+`public static func `**`div`**`(_ x: GMPDouble, _ y: GMPDouble) -> GMPDouble`  
+`public static func `**`abs`**`(_ x: GMPDouble) -> GMPDouble`  
+`public static func `**`sqrt`**`(_ x: GMPDouble) -> GMPDouble`  
+`public static func `**`pow`**`(_ x: GMPDouble, _ pow : Int) -> GMPDouble`  
+`public static func `**`neg`**`(_ x: GMPDouble) -> GMPDouble`  
+
+Functions currently unwrapped: `mpf_add_ui` `mpf_ui_sub` `mpf_sub_ui` `mpf_ui_div` `mpf_div_ui` `mpf_sqrt_ui` `mpf_mul_2exp` `mpf_div_2exp`
 
 ## Comparison
+The following comparison operators are supported for both `GMPDouble` in combination with `Double` as well:  
+`<`, `>`, `<=`, `>=`, `==`, `!=`     
+These operators call static functions of `GMPDouble` and converts the `Double`s to `GMPDouble`s
+
+`public static func `**`cmp`**`(_ number: GMPDouble, _ y: GMPDouble) -> Int`  
+Return a positive value if number > y, zero if number = y, and a negative value if number < y.
+
+Functions currently unwrapped: `mpf_cmp_z` `mpf_cmp_d` `mpf_cmp_ui` `mpf_cmp_si` `mpf_eq` `mpf_reldiff` `mpf_sgn`
 
 ## Input and Output Functions
 
 No plans to implement `mpf_out_str` or `mpf_inp_str`
 
 ## Miscellaneous
+
+`public static func `**`floor`**`(_ x: GMPDouble)`   
+`public static func `**`ceil`**`(_ x: GMPDouble) -> GMPDouble`   
+`public static func `**`trun`**`(_ x : GMPDouble) -> GMPDouble`  
+ceil rounds to the next higher integer, floor to the next lower, and trunc to the integer towards zero.
+
+Function: `public func `**`isInteger`**`() -> Int32`  
+Return non-zero if op is an integer.  
+GMP MP functions called: `__gmpf_integer_p`
+
+Functions currently unwrapped: `mpf_fits_ulong_p` `mpf_fits_slong_p` `mpf_fits_uint_p` `mpf_fits_sint_p` `mpf_fits_ushort_p` `mpf_fits_sshort_p`
