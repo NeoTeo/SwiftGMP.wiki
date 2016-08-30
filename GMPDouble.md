@@ -4,6 +4,14 @@ GMPDouble is a wrapper for [GNU MP's floating-point functions](https://gmplib.or
 
 GMPDouble conforms to the following protocols: `Equatable`, `Comparable`, `CustomStringConvertible`, `LosslessStringConvertible`
 
+## Table of Contents
+* [Initialization and Assigning Functions](#initialization-and-assigning-functions)
+* [Converting](#converting)
+* [Arithmetic](#arithmetic)
+* [Comparison](#comparison)
+* [Input and Output Functions](#input-and-output-functions)
+* [Miscellaneous](#miscellaneous)
+
 ## Initialization and Assigning Functions
 When defining a GMPDouble with a String keep the following in mind: The string is of the form ‘M@N’ or, if the base is 10 or less, alternatively ‘MeN’. ‘M’ is the mantissa and ‘N’ is the exponent. The mantissa is always in the specified base. The exponent is either in the specified base or, if base is negative, in decimal. The decimal point expected is taken from the current locale, on systems providing localeconv.  
 The argument base may be in the ranges 2 to 62, or -62 to -2. Negative values are used to specify that the exponent is in decimal.  
