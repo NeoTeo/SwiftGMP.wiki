@@ -1,5 +1,3 @@
-***Currently GMPDouble is only available in the swift3 branch!***
-
 GMPDouble is a wrapper for [GNU MP's floating-point functions](https://gmplib.org/manual/Floating_002dpoint-Functions.html#Floating_002dpoint-Functions). This wiki page will list all the implemented functions in this wrapper.
 
 GMPDouble conforms to the following protocols: `Equatable`, `Comparable`, `CustomStringConvertible`, `LosslessStringConvertible`
